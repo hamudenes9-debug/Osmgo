@@ -40,14 +40,14 @@ button{margin-top:18px;font:700 22px Rajdhani,sans-serif;padding:10px 34px;backg
 button.sm{margin-top:0;font-size:18px;padding:8px 18px}
 #greedyOverlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.88);z-index:9999;color:#ffd36a;font:900 clamp(28px,6vw,64px) Rajdhani,sans-serif;text-align:center;text-shadow:0 4px 22px #000;padding:24px}
 #greedyOverlay.show{display:flex}
-#toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);padding:8px 18px;background:var(--glass);border:1px solid var(--amber);border-radius:4px;font-size:20px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
+#toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);padding:8px 18px;background:var(--glass);border:1px solid var(--amber);border-radius:4px;font-size:20px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:200}
 
 /* Ekonomi ve market */
 #economyHUD{position:fixed;left:24px;top:20px;z-index:8;display:flex;gap:8px;align-items:center;pointer-events:auto}
 #moneyBox,#marketBtn{background:rgba(20,17,12,.88);border:1px solid #8b6b2e;color:#f3ead6;padding:8px 13px;border-radius:4px;font:700 19px Rajdhani,sans-serif}
 #moneyBox b{color:#f2b441}
 #marketBtn{cursor:pointer;margin:0;font-size:18px;padding:8px 13px}
-#marketPanel{position:fixed;z-index:20;background:rgba(20,17,12,.97);border:2px solid #8b6b2e;border-radius:7px;color:#f3ead6;box-shadow:0 12px 50px #000;display:none}
+#marketPanel{position:fixed;z-index:28;background:rgba(20,17,12,.97);border:2px solid #8b6b2e;border-radius:7px;color:#f3ead6;box-shadow:0 12px 50px #000;display:none;max-height:calc(100vh - 60px);overflow:auto;z-index:50}
 #marketPanel{left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100vw - 36px));padding:22px;text-align:center}
 #marketPanel h2{margin:0 0 8px;color:#f2b441;font-size:32px}
 .marketItem{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:13px;background:#282116;border:1px solid #66502b;border-radius:5px;text-align:left}
@@ -55,6 +55,10 @@ button.sm{margin-top:0;font-size:18px;padding:8px 18px}
 #marketPanel button{margin:0;padding:8px 15px;font-size:18px}
 #marketPanel .closeBtn{margin-top:16px;background:#4a3820;color:#f3ead6}
 #marketHint{font-size:14px;opacity:.7;margin-top:10px}
+#skinList .marketItem b{font-size:20px}
+#skinList .marketItem button{white-space:nowrap}
+#skinList .marketItem small{display:block;margin-top:2px;font-size:13px}
+#marketPanel .closeBtn{display:block;width:100%}
 
 
 #menu{background:#101317; color:#f2f4f7; background-image:none; z-index:30}
@@ -116,6 +120,8 @@ button.sm{margin-top:0;font-size:18px;padding:8px 18px}
 .pauseCode{display:flex;gap:8px;margin-top:20px}.pauseCode input{min-width:0;flex:1;padding:11px;background:#080d13;color:white;border:1px solid #536273;border-radius:4px}.pauseCode button,.pauseButtons button{padding:11px 14px;border:0;border-radius:4px;background:#d9a441;color:#17130b;font-weight:700;cursor:pointer}
 #pauseCodeMsg{min-height:18px;margin-top:7px;font-size:12px;color:#f1c66d}
 .pauseButtons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}.pauseButtons button.secondary{background:#354352;color:#fff}
+#pauseMobileToggle{width:100%;padding:11px 14px;border:1px solid #536273;border-radius:4px;background:#1d2b38;color:#fff;font:700 16px Rajdhani,Arial,sans-serif;letter-spacing:.5px;cursor:pointer}
+#pauseMobileToggle:hover{background:#26374a}
 .pauseBrand{position:absolute;right:12px;bottom:10px;font-size:12px;letter-spacing:3px;font-weight:800;color:rgba(255,255,255,.65)}
 #mobileControls .actions [data-action=pause]{position:fixed;top:10px;right:10px;width:42px;height:42px;border-radius:7px;font-size:11px;background:rgba(20,25,32,.48);opacity:.55}
 </style>
@@ -124,9 +130,9 @@ button.sm{margin-top:0;font-size:18px;padding:8px 18px}
 <div id="hp">Can <span id="hpn">100</span><div class="bar"><span id="hpb" style="width:100%"></span></div></div>
 <div id="wp"><small id="wn"></small><b id="am"></b></div>
 <div id="kills">Elenen: <span id="kn">0</span></div>
-<div id="tip">WASD hareket · Shift koş · Boşluk zıpla · E silah seçimi · T market · 1-6 hızlı silah · M harita · R şarjör · Sağ tık: dürbün</div></div>
+<div id="tip">WASD hareket · Shift koş · Boşluk zıpla · E silah seçimi · 1-6 hızlı silah · M harita · R şarjör · Sağ tık: dürbün</div></div>
 <div id="menu" class="ov on"><h1 id="mt">OSM GO</h1><p id="ms">Sade haritada hayatta kalma mücadelesi.</p>
-<p>WASD hareket · Shift koş · Boşluk zıpla · Sol tık ateş · R şarjör · E silah seçimi · T market · 1-6 hızlı silah · M harita · ESC menü</p><div class="menuActions" id="mainActions"><button id="soloBtn">HERKES TEK</button><button id="onlineBtn" class="secondary">ÇEVRİM İÇİ</button></div><button id="go" style="display:none">Devam et</button><button id="mainMenuBtn" class="secondary" style="display:none">Ana menü</button><button id="mobileToggle" type="button">MOBİL KONTROLLER: KAPALI</button><div class="codebox"><input id="code2" class="codeIn" placeholder="Kod gir" autocomplete="off"><button class="sm" id="cb2">Kullan</button></div><p style="font-size:13px;opacity:.6;margin-top:22px">Silah modelleri: Rifles – LeyamaTk (Sketchfab, CC BY 4.0)</p></div>
+<p>WASD hareket · Shift koş · Boşluk zıpla · Sol tık ateş · R şarjör · E silah seçimi · 1-6 hızlı silah · M harita · ESC menü</p><div class="menuActions" id="mainActions"><button id="soloBtn">HERKES TEK</button><button id="onlineBtn" class="secondary">ÇEVRİM İÇİ</button><button id="mainMenuMarket" class="secondary">MARKET</button></div><button id="go" style="display:none">Devam et</button><button id="mainMenuBtn" class="secondary" style="display:none">Ana menü</button><button id="mobileToggle" type="button">MOBİL KONTROLLER: KAPALI</button><div class="codebox"><input id="code2" class="codeIn" placeholder="Kod gir" autocomplete="off"><button class="sm" id="cb2">Kullan</button></div><p style="font-size:13px;opacity:.6;margin-top:22px">Silah modelleri: Rifles – LeyamaTk (Sketchfab, CC BY 4.0)</p></div>
 <div id="mapsel" class="ov"><h1>Harita seç</h1><p>Bir harita seç. Devam etmek için M.</p><div class="row" id="maprow"></div></div>
 <div id="inv" class="ov"><h1>Envanter</h1><p>Silahını seç. 1-6 tuşlarıyla hızlıca değiştirebilirsin. Devam etmek için E.</p><div class="row" id="row"></div>
 <div class="codebox"><input id="code1" class="codeIn" placeholder="Kod gir" autocomplete="off"><button class="sm" id="cb1">Kullan</button></div><p id="codemsg" class="st" style="min-height:20px"></p></div>
@@ -142,6 +148,7 @@ button.sm{margin-top:0;font-size:18px;padding:8px 18px}
     <input id="pauseSensitivity" type="range" min="25" max="250" value="100">
     <div class="pauseCode"><input id="pauseCodeInput" maxlength="32" placeholder="Kod gir"><button id="pauseCodeBtn">KULLAN</button></div>
     <div id="pauseCodeMsg"></div>
+    <div style="margin-top:16px"><button id="pauseMobileToggle" type="button">MOBİL KONTROL: KAPALI</button></div>
     <div class="pauseButtons"><button id="pauseResume">DEVAM ET</button><button id="pauseMainMenu" class="secondary">ANA MENÜYE GİT</button></div>
   </section>
 </div>
@@ -152,14 +159,11 @@ button.sm{margin-top:0;font-size:18px;padding:8px 18px}
 </div>
 <div id="economyHUD">
   <div id="moneyBox">Para: <b id="moneyValue">$500</b></div>
-  <button id="marketBtn" type="button">Market [T]</button>
 </div>
 <div id="marketPanel">
-  <h2>MARKET</h2><p>İhtiyacını seç ve satın al.</p>
-  <div class="marketItem"><div><b>Bandaj</b><small>Stoklanabilir · C ile kullan · +40 can · $50</small></div><button id="buyBandage" type="button">Satın al</button></div>
-  <p id="stockStatus" class="st">Bandaj stoğu: 0</p>
+  <h2>MARKET</h2><p>Kozmetik silah çizimleri · Silahlar ücretsiz, çizimler ücretli</p>
+  <div id="skinList"></div>
   <p id="marketStatus" class="st">Bakiyen: $500</p>
-  <p id="marketHint">Market: T tuşu · Kapatmak için devam et</p>
   <button id="closeMarket" class="closeBtn" type="button">Kapat</button>
 </div>
 <div id="toast"></div><div id="greedyOverlay">aç gözlü pislik seni</div>
@@ -249,7 +253,7 @@ const W=[
 W.forEach(w=>w.ammo=w.mag);
 const gun=new THREE.Group();cam.add(gun);gun.position.set(.24,-.22,-.5);
 let cur=0,cd=0,rel=0,held=false,rec=0,kcd=0;
-function buildGun(){while(gun.children.length)gun.remove(gun.children[0]);const w=W[cur];if(w.holder){gun.add(w.holder);return}
+function buildGun(){while(gun.children.length)gun.remove(gun.children[0]);const w=W[cur];if(w.holder){gun.add(w.holder);applySkinHolder(w);return}
 const a=new THREE.Mesh(new THREE.BoxGeometry(w.w,w.w*1.3,w.len),new THREE.MeshLambertMaterial({color:w.col}));a.position.z=-w.len/2+.12;
 const b=new THREE.Mesh(new THREE.BoxGeometry(w.w*.8,.14,.08),new THREE.MeshLambertMaterial({color:0x111111}));b.position.set(0,-.1,.08);b.rotation.x=.3;
 gun.add(a,b)}
@@ -283,16 +287,33 @@ function updateMoney(){
   $('moneyValue').textContent=v;
   $('marketStatus').textContent='Bakiyen: '+v;
 }
-function openMarket(){if(state!=='play')return;state='market';held=false;document.exitPointerLock();$('marketPanel').style.display='block';updateMoney()}
-function closeMarket(){if(state!=='market')return;$('marketPanel').style.display='none';cv.requestPointerLock()}
-function buyBandage(){
-  if(bandageStock>=MAX_BANDAGES){$('marketStatus').textContent='Bandaj stoğu en fazla 15 olabilir.';return}
-  if(money<50){$('marketStatus').textContent='Yetersiz bakiye!';return}
-  money-=50;bandageStock++;saveMoney();saveItems();
-  $('marketStatus').textContent='Bandaj stoğa eklendi!';toast('Bandaj alındı · Stok: '+bandageStock);
-}
-function useBandage(){if(state!=='play')return;if(bandageStock<=0){toast('Bandaj stoğun yok. T ile marketi aç.');return}if(P.hp>=100){toast('Canın zaten dolu.');return}bandageStock--;P.hp=Math.min(100,P.hp+40);saveItems();hud();toast('Bandaj kullanıldı · +40 can')}
-$('marketBtn').onclick=openMarket;$('closeMarket').onclick=closeMarket;$('buyBandage').onclick=buyBandage;updateStock();
+// Ana menu marketi: kozmetik silah cizimleri (silahlar ucretsiz, cizimler ucretli)
+const SKINS=[
+  {id:'ak47',     name:'AK-47 Çizimi',    weaponKey:'AK47',    price:500000,  color:0xffc24a, emissive:0x3a2400},
+  {id:'awp',      name:'AWP Çizimi',      weaponKey:'Hayalet', price:500000,  color:0x2dd4ff, emissive:0x002633},
+  {id:'kerambit', name:'Kerambit Çizimi', weaponKey:'KNIFE',   price:1000000, color:0xff2d55, emissive:0x330010}
+];
+const SKIN_KEY='osmgo_skins';
+let skinState={};
+try{skinState=JSON.parse(localStorage.getItem(SKIN_KEY)||'{}')||{}}catch(e){skinState={}}
+SKINS.forEach(s=>{const st=skinState[s.id]||{};s.owned=!!st.owned;s.equipped=!!st.equipped});
+function saveSkins(){const o={};SKINS.forEach(s=>o[s.id]={owned:s.owned,equipped:s.equipped});try{localStorage.setItem(SKIN_KEY,JSON.stringify(o))}catch(e){}}
+function skinWeapon(s){if(s.weaponKey==='KNIFE')return W.find(w=>w.knife);return W.find(w=>w.key===s.weaponKey)}
+function skinKeyOf(w){return w.knife?'KNIFE':(w.key||w.n)}
+function equippedSkinFor(w){if(!w)return null;const k=skinKeyOf(w);return SKINS.find(s=>s.weaponKey===k&&s.equipped)||null}
+function tintMat(base,sk){if(Array.isArray(base))return base.map(m=>tintMat(m,sk));const m=base.clone();if(!sk)return m;if(m.color)m.color.setHex(sk.color);if(m.emissive)m.emissive.setHex(sk.emissive);return m}
+function skinTargets(w){if(!w)return[];if(w.holder)return[w.holder];return w.meshes||[]}
+function applySkinHolder(w){const sk=equippedSkinFor(w);skinTargets(w).forEach(root=>{root.traverse(o=>{if(!o.isMesh||!o.material)return;if(!o.userData._base)o.userData._base=o.material;o.material=sk?tintMat(o.userData._base,sk):o.userData._base})})}
+function openMarketMenu(){renderSkins();$('marketPanel').style.display='block'}
+function closeMarketMenu(){$('marketPanel').style.display='none'}
+function renderSkins(){const box=$('skinList');if(!box)return;box.innerHTML='';SKINS.forEach(s=>{const w=skinWeapon(s);const item=document.createElement('div');item.className='marketItem';const st=s.owned?(s.equipped?'Kuşanıldı':'Sahipsin'):s.price.toLocaleString('en-US')+' $';const btn=!s.owned?'Satın al':(s.equipped?'Çıkar':'Kuşan');const b=document.createElement('button');b.type='button';b.textContent=btn;if(s.equipped)b.className='closeBtn';if(!s.owned&&money<s.price){b.disabled=true;b.style.opacity=.5}b.onclick=()=>{if(!s.owned)buySkin(s);else if(s.equipped)unequipSkin(s);else equipSkin(s)};const d=document.createElement('div');d.innerHTML='<b>'+s.name+'</b><small>'+st+(w?' · '+w.n:'')+'</small>';item.appendChild(d);item.appendChild(b);box.appendChild(item)});const el=$('marketStatus');if(el)el.textContent='Bakiyen: $'+money.toLocaleString('en-US')}
+function buySkin(s){if(money<s.price){toast('Yetersiz bakiye!');return}money-=s.price;s.owned=true;saveMoney();saveSkins();renderSkins();toast(s.name+' satın alındı! Kuşanmak için Kuşan.')}
+function equipSkin(s){SKINS.forEach(o=>{if(o.weaponKey===s.weaponKey&&o!==s)o.equipped=false});s.equipped=true;saveSkins();const w=skinWeapon(s);if(w){applySkinHolder(w);if(W[cur]===w)buildGun()}renderSkins();toast(s.name+' kuşanıldı!')}
+function unequipSkin(s){s.equipped=false;saveSkins();const w=skinWeapon(s);if(w){applySkinHolder(w);if(W[cur]===w)buildGun()}renderSkins();toast(s.name+' çıkarıldı')}
+$('mainMenuMarket').onclick=openMarketMenu;
+$('closeMarket').onclick=closeMarketMenu;
+function useBandage(){if(state!=='play')return;if(bandageStock<=0){toast('Bandaj stoğun yok.');return}if(P.hp>=100){toast('Canın zaten dolu.');return}bandageStock--;P.hp=Math.min(100,P.hp+40);saveItems();hud();toast('Bandaj kullanıldı · +40 can')}
+updateStock();
 
 
 // Kullanıcının gönderdiği Desert Eagle Ice OBJ modeli ve kaplaması
@@ -391,22 +412,24 @@ function hurt(d){P.hp-=d;$('hurt').style.opacity=1;setTimeout(()=>$('hurt').styl
 function die(){state='dead';document.exitPointerLock();$('mt').textContent='Elendin';$('ms').textContent='Toplam elenen bot: '+kills;$('mainActions').style.display='none';$('go').textContent='Tekrar oyna';$('go').style.display='inline-block';$('mainMenuBtn').style.display='inline-block';$('menu').classList.add('on');$('hud').classList.remove('on');mobileShow()}
 function reset(){{const q=spot(0);P.x=q.x;P.z=q.z;P.y=q.y}P.vy=0;P.hp=100;kills=0;yaw=0;pitch=0;W.forEach(w=>w.ammo=w.mag);rel=0;bots.forEach(b=>{b.hp=100;b.alive=true;b.g.visible=true;const s=spot(25);b.g.position.set(s.x,s.y,s.z)});hud()}
 // Girdi
-function startSolo(){if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(state==='dead'||state==='menu')reset();$('mainActions').style.display='none';$('go').style.display='none';$('mainMenuBtn').style.display='none';if(mobileEnabled){state='play';$('menu').classList.remove('on');$('hud').classList.add('on');mobileShow()}else cv.requestPointerLock()}
+function startSolo(){closeMarketMenu();if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(state==='dead'||state==='menu')reset();$('mainActions').style.display='none';$('go').style.display='none';$('mainMenuBtn').style.display='none';if(mobileEnabled){state='play';$('menu').classList.remove('on');$('hud').classList.add('on');mobileShow()}else cv.requestPointerLock()}
 $('soloBtn').onclick=startSolo;
 // Online oda arayüzü. Gerçek oda listesi için OSM_SOCKET_URL sunucusuna bağlanır.
 let osmSocket=null;function roomStatus(t){$('roomStatus').textContent=t}
 function renderRooms(list){const box=$('roomList');box.innerHTML='';if(!list||!list.length){box.textContent='Açık oda bulunamadı.';return}list.forEach(r=>{const d=document.createElement('div');d.className='roomEntry';const info=document.createElement('span');info.textContent=(r.name||'Oda')+' · '+r.players+'/'+r.max+' · '+r.code;const b=document.createElement('button');b.textContent='KATIL';b.onclick=()=>joinOnlineRoom(r.code);d.append(info,b);box.appendChild(d)})}
 function connectRooms(){if(osmSocket&&osmSocket.connected){osmSocket.emit('rooms:list');return}if(!window.OSM_SOCKET_URL){roomStatus('Sunucu adresi ayarlı değil. Sunucu kurulup adresi tanımlanınca oda sistemi bağlanacak.');return}if(!window.io){roomStatus('Bağlantı kütüphanesi yüklenemedi.');return}osmSocket=io(window.OSM_SOCKET_URL);osmSocket.on('connect',()=>{roomStatus('Sunucuya bağlandı.');osmSocket.emit('rooms:list')});osmSocket.on('connect_error',()=>roomStatus('Sunucuya bağlanılamadı. Sunucunun açık olduğunu kontrol et.'));osmSocket.on('rooms:list',renderRooms);osmSocket.on('room:joined',r=>{roomStatus('Odaya katıldın: '+r.code+'. Oda lobisi hazır; oyun içi eşzamanlı çok oyunculu bağlantı ayrıca etkinleştirilecek.');$('joinCode').value=r.code});osmSocket.on('room:error',m=>roomStatus(m))}
 function joinOnlineRoom(code){if(!osmSocket||!osmSocket.connected){roomStatus('Önce çevrim içi sunucuya bağlanmalısın.');return}osmSocket.emit('room:join',{code})}
-$('onlineBtn').onclick=()=>{$('roomLobby').classList.add('on');connectRooms()};$('closeRooms').onclick=()=>$('roomLobby').classList.remove('on');$('refreshRooms').onclick=connectRooms;$('createRoom').onclick=()=>{if(!osmSocket||!osmSocket.connected){roomStatus('Sunucu bağlı değil. Önce sunucu kurulmalı.');return}osmSocket.emit('room:create',{name:$('roomName').value.trim()||'OSM GO odası'})};$('joinRoom').onclick=()=>joinOnlineRoom($('joinCode').value.trim().toUpperCase());
+$('onlineBtn').onclick=()=>{closeMarketMenu();$('roomLobby').classList.add('on');connectRooms()};$('closeRooms').onclick=()=>$('roomLobby').classList.remove('on');$('refreshRooms').onclick=connectRooms;$('createRoom').onclick=()=>{if(!osmSocket||!osmSocket.connected){roomStatus('Sunucu bağlı değil. Önce sunucu kurulmalı.');return}osmSocket.emit('room:create',{name:$('roomName').value.trim()||'OSM GO odası'})};$('joinRoom').onclick=()=>joinOnlineRoom($('joinCode').value.trim().toUpperCase());
 
-$('go').onclick=()=>{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(state==='dead')reset();$('go').style.display='none';$('mainMenuBtn').style.display='none';if(mobileEnabled){state='play';$('menu').classList.remove('on');$('hud').classList.add('on');mobileShow()}else cv.requestPointerLock()};
+$('go').onclick=()=>{closeMarketMenu();if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(state==='dead')reset();$('go').style.display='none';$('mainMenuBtn').style.display='none';if(mobileEnabled){state='play';$('menu').classList.remove('on');$('hud').classList.add('on');mobileShow()}else cv.requestPointerLock()};
 $('mainMenuBtn').onclick=()=>{document.exitPointerLock();state='menu';$('hud').classList.remove('on');mobileShow();$('menu').classList.add('on');$('mainActions').style.display='flex';$('go').style.display='none';$('mainMenuBtn').style.display='none';$('mt').textContent='OSM GO';$('ms').textContent='Bir mod seç.'};
 document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement===cv){state='play';$('menu').classList.remove('on');$('inv').classList.remove('on');$('mapsel').classList.remove('on');$('hud').classList.add('on');mobileShow()}});
 // ESC oyunu duraklatır; devam et seçilince kaldığı yerden sürer.
 cv.addEventListener('click',()=>{if(state==='play'&&!mobileEnabled&&document.pointerLockElement!==cv)cv.requestPointerLock()});
 let mobileEnabled=false;const mobileEl=$('mobileControls');
-$('mobileToggle').onclick=()=>{mobileEnabled=!mobileEnabled;$('mobileToggle').textContent='MOBİL KONTROLLER: '+(mobileEnabled?'AÇIK':'KAPALI');mobileEl.classList.toggle('on',mobileEnabled&&state==='play');if(mobileEnabled&&state==='play')document.exitPointerLock()};
+function setMobile(on){mobileEnabled=!!on;const t=mobileEnabled?'AÇIK':'KAPALI';$('mobileToggle').textContent='MOBİL KONTROLLER: '+t;const pm=$('pauseMobileToggle');if(pm)pm.textContent='MOBİL KONTROL: '+t;mobileEl.classList.toggle('on',mobileEnabled&&state==='play');if(mobileEnabled&&state==='play')document.exitPointerLock()}
+$('mobileToggle').onclick=()=>setMobile(!mobileEnabled);
+const _pauseMob=$('pauseMobileToggle');if(_pauseMob)_pauseMob.onclick=()=>setMobile(!mobileEnabled);
 function mobileShow(){mobileEl.classList.toggle('on',mobileEnabled&&state==='play')}
 function bindHold(btn,down,up){btn.addEventListener('pointerdown',e=>{e.preventDefault();btn.setPointerCapture?.(e.pointerId);down()});const end=e=>{e.preventDefault();up()};btn.addEventListener('pointerup',end);btn.addEventListener('pointercancel',end);btn.addEventListener('lostpointercapture',up)}
 mobileEl.querySelectorAll('[data-key]').forEach(b=>{const key=b.dataset.key;bindHold(b,()=>K[key]=true,()=>K[key]=false)});
@@ -418,7 +441,7 @@ let lookTouch=null;cv.addEventListener('pointerdown',e=>{if(mobileEnabled&&state
 cv.addEventListener('pointermove',e=>{if(!lookTouch||lookTouch.id!==e.pointerId||!mobileEnabled||state!=='play')return;const dx=e.clientX-lookTouch.x,dy=e.clientY-lookTouch.y;lookTouch.x=e.clientX;lookTouch.y=e.clientY;const sens=zoom?.0006:.0032;yaw-=dx*sens;pitch=Math.max(-1.45,Math.min(1.45,pitch-dy*sens))});
 function endLook(e){if(lookTouch&&lookTouch.id===e.pointerId)lookTouch=null}cv.addEventListener('pointerup',endLook);cv.addEventListener('pointercancel',endLook);
 let masterVolume=.7,mouseSensitivity=1;
-function pauseGame(){if(state!=='play')return;state='pause';held=false;Object.keys(K).forEach(k=>K[k]=false);document.exitPointerLock();$('pauseOverlay').classList.add('on');$('pauseOverlay').setAttribute('aria-hidden','false');mobileShow()}
+function pauseGame(){if(state!=='play')return;state='pause';held=false;Object.keys(K).forEach(k=>K[k]=false);document.exitPointerLock();$('pauseMobileToggle').textContent='MOBİL KONTROL: '+(mobileEnabled?'AÇIK':'KAPALI');$('pauseOverlay').classList.add('on');$('pauseOverlay').setAttribute('aria-hidden','false');mobileShow()}
 function resumeGame(){if(state!=='pause')return;$('pauseOverlay').classList.remove('on');$('pauseOverlay').setAttribute('aria-hidden','true');if(mobileEnabled){state='play';mobileShow()}else{cv.requestPointerLock()}}
 $('pauseResume').onclick=resumeGame;
 $('pauseMainMenu').onclick=()=>{$('pauseOverlay').classList.remove('on');$('pauseOverlay').setAttribute('aria-hidden','true');document.exitPointerLock();state='menu';$('hud').classList.remove('on');mobileShow();$('menu').classList.add('on');$('mainActions').style.display='flex';$('go').style.display='none';$('mainMenuBtn').style.display='none';$('mt').textContent='OSM GO';$('ms').textContent='Bir mod seç.'};
@@ -427,7 +450,7 @@ $('pauseSensitivity').addEventListener('input',e=>{mouseSensitivity=Number(e.tar
 $('pauseCodeBtn').onclick=()=>{useCode('pauseCodeInput');$('pauseCodeMsg').textContent=$('codemsg').textContent};
 $('pauseCodeInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('pauseCodeBtn').click()});
 mobileEl.querySelector('[data-action="pause"]').addEventListener('click',pauseGame);
-addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT')return;K[e.code]=true;if(e.code==='Escape'&&state==='play'){e.preventDefault();e.stopPropagation();pauseGame();return}if(e.code==='KeyT'&&!e.repeat&&state==='play'){openMarket();return}if(e.code==='KeyC'&&!e.repeat&&state==='play'){useBandage();return}if(e.code==='KeyE'&&!e.repeat){if(state==='play'){state='inv';if(!mobileEnabled)document.exitPointerLock();mobileShow();$('inv').classList.add('on')}else if(state==='inv'){if(mobileEnabled){state='play';$('inv').classList.remove('on');mobileShow()}else cv.requestPointerLock()}}
+addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT')return;K[e.code]=true;if(e.code==='Escape'&&$('marketPanel')&&$('marketPanel').style.display==='block'){e.preventDefault();closeMarketMenu();return}if(e.code==='Escape'&&state==='play'){e.preventDefault();e.stopPropagation();pauseGame();return}if(e.code==='KeyC'&&!e.repeat&&state==='play'){useBandage();return}if(e.code==='KeyE'&&!e.repeat){if(state==='play'){state='inv';if(!mobileEnabled)document.exitPointerLock();mobileShow();$('inv').classList.add('on')}else if(state==='inv'){if(mobileEnabled){state='play';$('inv').classList.remove('on');mobileShow()}else cv.requestPointerLock()}}
 if(e.code==='KeyM'&&!e.repeat){if(state==='play'){state='map';if(!mobileEnabled)document.exitPointerLock();mobileShow();$('mapsel').classList.add('on')}else if(state==='map'){$('mapsel').classList.remove('on');if(mobileEnabled){state='play';mobileShow()}else cv.requestPointerLock()}}
 if(e.code==='KeyR'&&state==='play')reload();const n=+e.key;if(n>=1&&n<=W.length&&(state==='play'||state==='inv'))pick(n-1)});
 addEventListener('keyup',e=>K[e.code]=false);
@@ -480,4 +503,25 @@ ren.render(scene,cam)}
 $('go').disabled=true;$('go').textContent='Yükleniyor…';
 const gl=new THREE.GLTFLoader(),parse=o=>new Promise((a,b)=>{const c=window.createImageBitmap;window.createImageBitmap=undefined;try{gl.parse(JSON.stringify(o),'',a,b)}catch(e){b(e)}finally{window.createImageBitmap=c}});
 Promise.all([parse(MAP_GLTF),parse(RIF_GLTF),parse(KNIFE_GLTF)]).then(([m,r,k])=>{$('go').textContent='Harita hazırlanıyor…';setTimeout(()=>{try{prepDeagle(atob(DEAGLE_OBJ_B64));prepGhost();MAPS.dust2={scene:m.scene};scene.add(m.scene);buildMap(m.scene);analyze();prepRifles(r.scene);prepKnife(k.scene);markMap();refreshCards();updateMoney();for(let i=0;i<6;i++)bots.push(mkBot());pick(0);buildGun();reset();loop();$('go').disabled=false;$('go').textContent='Başla'}catch(e){$('ms').textContent='Hata: '+e.message;console.error(e)}},60)}).catch(e=>{$('ms').textContent='Model yüklenemedi: '+(e&&e.message||e);$('go').textContent='Hata';console.error(e)});
+</script></body></html>
+ts.push(mkBot());pick(0);buildGun();reset();loop();$('go').disabled=false;$('go').textContent='Başla'}catch(e){$('ms').textContent='Hata: '+e.message;console.error(e)}},60)}).catch(e=>{$('ms').textContent='Model yüklenemedi: '+(e&&e.message||e);$('go').textContent='Hata';console.error(e)});
+</script></body></html>
+d||d>14){b.pt=(b.pt||0)-dt;
+if(!b.path||b.pt<=0){b.pt=.5+Math.random()*.3;b.path=findPath(nodeAt(p.x,p.z,p.y),nodeAt(P.x,P.z,P.y));b.pi=1}
+let moved=false;if(b.path){while(b.pi<b.path.length&&Math.hypot(NV[b.path[b.pi]][0]-p.x,NV[b.path[b.pi]][1]-p.z)<.55)b.pi++;
+if(b.pi<b.path.length){const n=NV[b.path[b.pi]],ex=n[0]-p.x,ez=n[1]-p.z,l=Math.hypot(ex,ez)||1;mx=ex/l;mz=ez/l;moved=true}}
+if(!moved&&!blocked){mx=dx/d;mz=dz/d}
+if(blocked&&moved)face=Math.atan2(mx,mz)}
+else if(d<6){mx=-dx/d;mz=-dz/d}else{mx=-dz/d*b.sd;mz=dx/d*b.sd}
+b.g.rotation.y=face;
+{const sx=p.x,sz=p.z;p.x+=mx*2.4*dt;p.z+=mz*2.4*dt;push(p,.5,p.y);const gy=gAt(p.x,p.z,p.y);if(gy>-500&&p.y-gy<2.5)p.y=gy;else{p.x=sx;p.z=sz}}
+b.sk=(b.sk||0)+dt;if(b.sk>1){b.sk=0;if((mx||mz)&&Math.hypot(p.x-(b.px||0),p.z-(b.pz||0))<.4){b.pt=0;b.sd=-b.sd}b.px=p.x;b.pz=p.z}
+if(!blocked&&dist<50){b.alert+=dt;b.cool-=dt;if(b.alert>1.1&&b.cool<=0){b.cool=1.4+Math.random()*1.1;const ch=Math.max(.05,.3-dist*.007);tracer(tp.clone().add(new THREE.Vector3(0,-.3,0)),eye,0xff7a3a);snd(.08,.12,1500);if(Math.random()<ch)hurt(5)}}else b.alert=Math.max(0,b.alert-dt)});
+}
+ren.render(scene,cam)}
+$('go').disabled=true;$('go').textContent='Yükleniyor…';
+const gl=new THREE.GLTFLoader(),parse=o=>new Promise((a,b)=>{const c=window.createImageBitmap;window.createImageBitmap=undefined;try{gl.parse(JSON.stringify(o),'',a,b)}catch(e){b(e)}finally{window.createImageBitmap=c}});
+Promise.all([parse(MAP_GLTF),parse(RIF_GLTF),parse(KNIFE_GLTF)]).then(([m,r,k])=>{$('go').textContent='Harita hazırlanıyor…';setTimeout(()=>{try{prepDeagle(atob(DEAGLE_OBJ_B64));prepGhost();MAPS.dust2={scene:m.scene};scene.add(m.scene);buildMap(m.scene);analyze();prepRifles(r.scene);prepKnife(k.scene);markMap();refreshCards();updateMoney();for(let i=0;i<6;i++)bots.push(mkBot());pick(0);buildGun();reset();loop();$('go').disabled=false;$('go').textContent='Başla'}catch(e){$('ms').textContent='Hata: '+e.message;console.error(e)}},60)}).catch(e=>{$('ms').textContent='Model yüklenemedi: '+(e&&e.message||e);$('go').textContent='Hata';console.error(e)});
+</script></body></html>
+ts.push(mkBot());pick(0);buildGun();reset();loop();$('go').disabled=false;$('go').textContent='Başla'}catch(e){$('ms').textContent='Hata: '+e.message;console.error(e)}},60)}).catch(e=>{$('ms').textContent='Model yüklenemedi: '+(e&&e.message||e);$('go').textContent='Hata';console.error(e)});
 </script></body></html>
